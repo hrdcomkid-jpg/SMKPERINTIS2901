@@ -1,3 +1,0 @@
-Simpan foto/logo sekolah di folder ini.
-Contoh nama: logo.png, gedung-sekolah.jpg, kepala-sekolah.jpg, fasilitas.jpg.
-Untuk memakai foto lokal, ubah URL gambar pada index.html menjadi images/nama-file.jpg.
