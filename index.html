@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMK Perintis 29 01 Semarang</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+        /* ================= LOADING SCREEN (PRELOADER) ================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background-color: var(--navy-darker);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-wrapper {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(236, 192, 70, 0.2);
+      border-top-color: var(--gold);
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .loader-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-white);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .loader-text {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.4;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy-dark: #103258;
+      --navy-darker: #0c2644;
+      --gold: #ecc046;
+      --gold-hover: #f5cd5e;
+      --text-white: #ffffff;
+      --text-muted: #dbe5f0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f6f9;
+      color: var(--text-white);
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER & NAVBAR ================= */
+    .site-header {
+      background-color: var(--navy-dark);
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px 0 24px;
+    }
+
+    /* Baris Atas: Logo & Nama Sekolah */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 10px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      padding: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+      color: var(--text-white);
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Baris Bawah: Menu Navigasi */
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 0 14px 0;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+    }
+
+    .nav-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .caret {
+      width: 12px;
+      height: 12px;
+      margin-left: 2px;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .caret {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 200px;
+      background-color: var(--navy-darker);
+      border-top: 3px solid var(--gold);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      list-style: none;
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 9px 18px;
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+    }
+
+    /* ================= HERO SECTION & SLIDER ================= */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      background-color: #163a63;
+      overflow: hidden;
+    }
+
+    /* Layer Slide Background */
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    /* Gradient Overlay Biru Gelap */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(12, 38, 68, 0.92) 0%,
+        rgba(16, 50, 88, 0.78) 52%,
+        rgba(16, 50, 88, 0.50) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Canvas Animasi Partikel & Garis Jaringan */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 60px 24px 90px 24px;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      margin-left: 14%;
+    }
+
+    .hero-subtitle {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 20px;
+    }
+
+    .hero-title .highlight {
+      color: var(--gold);
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #e6eef7;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy-darker);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 30px;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ================= INDIKATOR KAPSUL (SEPERTI GAMBAR) ================= */
+    .carousel-indicators-wrapper {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background-color: rgba(20, 48, 86, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .indicator {
+      height: 10px;
+      width: 10px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .indicator.active {
+      width: 38px;
+      background-color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+    }
+
+    .indicator:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ================= RESPONSIVE MOBILE ================= */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    @media (max-width: 960px) {
+      .hero-content {
+        margin-left: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-bar {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 18px;
+      }
+
+      .nav-bar.open {
+        display: flex;
+      }
+
+      .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border-top: none;
+        border-left: 2px solid var(--gold);
+        margin-left: 10px;
+        margin-top: 6px;
+        display: none;
+      }
+
+      .nav-item.active .dropdown-menu {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+      <!-- LOADING SCREEN -->
+  <div id="preloader">
+    <div class="loader-wrapper">
+      <div class="loader-ring"></div>
+      <img src="images/Logo1,png.png" alt="Logo SMK Perintis 29 01 Semarang" class="loader-logo" />
+    </div>
+    <div class="loader-title">SMK PERINTIS 29 01 SEMARANG</div>
+    <div class="loader-text">MEMUAT...</div>
+  </div>
+
+
+    <!-- HEADER & NAVBAR -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Bagian Logo di Kiri Atas & Nama Sekolah -->
+      <div class="brand-bar">
+        <div class="brand-logo-wrapper">
+          <!-- Pastikan file logo-smk.png ada di folder yang sama dengan index.html -->
+          <img
+            src="images/Logo1,png.png"
+            alt="Logo SMK Perintis 29 01 Semarang"
+            class="brand-logo"
+          />
+        </div>
+        <div class="brand-text">
+          <h1>SMK PERINTIS 29 01 SEMARANG</h1>
+          <p>Unggul dalam Prestasi, Berkarakter dalam Budaya</p>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      </div>
+
+      <!-- Bagian Menu Navigasi -->
+      <nav class="nav-bar" id="navBar">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index1.html" class="nav-link active">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+              </svg>
+              Beranda
+            </a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="index1.html" class="nav-link">
+              Profil
+              <svg class="caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="profil.html">Sejarah Sekolah</a></li>
+              <li><a href="visi-misi.html">Visi &amp; Misi</a></li>
+              <li><a href="sambutan.html">Sambutan Kepala Sekolah</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">
+              Program Keahlian
+              <svg class="caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="tkj.html">Teknik Komputer dan Jaringan</a></li>
+              <li><a href="tata-boga.html">Tata Boga</a></li>
+              <li><a href="akuntansi.html">Akuntansi</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">
+              Akademik
+              <svg class="caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="kurikulum.html">Kurikulum</a></li>
+              <li><a href="kaldik smk.html">Kalender Pendidikan</a></li>
+              <li><a href="Tendik.html">Guru dan Tenaga Kependidikan</a></li>
+              <li><a href="fasilitas.html">Fasilitas Sekolah</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">
+              Informasi
+              <svg class="caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="berita.html">Berita Sekolah</a></li>
+              <li><a href="galeri.html">Galeri Foto dan Video</a></li>
+              <li><a href="ppdb online.html">Informasi SPMB</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item">
+            <a href="kontak.html" class="nav-link">Kontak</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <!-- Daftar Slide Background (Ganti gambar-sekolah.jpg dengan foto asli Anda) -->
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url(images/sekolah.jpg);"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80');"></div>
+    </div>
+
+    <!-- Canvas Animasi Jaringan Partikel -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Konten Teks Hero -->
+    <div class="hero-container">
+      <div class="hero-content">
+        <p class="hero-subtitle">SELAMAT DATANG DI WEBSITE RESMI</p>
+        <h2 class="hero-title">
+          SMK PERINTIS <span class="highlight">29 01</span><br />
+          SEMARANG
+        </h2>
+        <p class="hero-description">
+          Unggul dalam Prestasi, Berkarakter dalam Budaya. Membangun generasi terampil, mandiri, dan siap menghadapi perkembangan dunia kerja.
+        </p>
+        <a href="profil.html" class="btn-primary">Jelajahi Sekolah</a>
+      </div>
+    </div>
+
+    <!-- Indikator Kapsul & Titik di Dalam Wadah Transparan -->
+    <div class="carousel-indicators-wrapper">
+      <button class="indicator active" aria-label="Slide 1"></button>
+      <button class="indicator" aria-label="Slide 2"></button>
+      <button class="indicator" aria-label="Slide 3"></button>
+      <button class="indicator" aria-label="Slide 4"></button>
+    </div>
+  </section>
+
+  
+
+  <script>
+    // 1. Toggle menu mobile & dropdown
+    const menuToggle = document.getElementById('menuToggle');
+    const navBar = document.getElementById('navBar');
+
+    menuToggle.addEventListener('click', () => {
+      navBar.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.has-dropdown > .nav-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 960) {
+          e.preventDefault();
+          link.parentElement.classList.toggle('active');
+        }
+      });
+    });
+
+    // 2. Logika Slider & Indikator
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.indicator');
+    let currentIndex = 0;
+    let slideInterval;
+
+    function goToSlide(index) {
+      slides[currentIndex].classList.remove('active');
+      indicators[currentIndex].classList.remove('active');
+      currentIndex = (index + slides.length) % slides.length;
+      slides[currentIndex].classList.add('active');
+      indicators[currentIndex].classList.add('active');
+    }
+
+    function startAutoSlide() {
+      slideInterval = setInterval(() => {
+        goToSlide(currentIndex + 1);
+      }, 5000);
+    }
+
+    indicators.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        clearInterval(slideInterval);
+        goToSlide(idx);
+        startAutoSlide();
+      });
+    });
+
+    startAutoSlide();
+
+    // 3. Animasi Jaringan Partikel (Canvas)
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 48;
+    const maxDistance = 140;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = (Math.random() - 0.5) * 0.45;
+        this.radius = Math.random() * 2 + 1;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < maxDistance) {
+            const opacity = (1 - distance / maxDistance) * 0.28;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    resizeCanvas();
+    initParticles();
+    animate();
+
+        // Menghilangkan layar loading setelah halaman selesai dimuat
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+      }, 800); // Durasi minimal 0.8 detik agar animasi terlihat mulus
+    });
+
+  </script>
+
+  
+
+</body>
+</html>
