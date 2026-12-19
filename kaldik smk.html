@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Sekolah | SMK PERINTIS 29 01 SEMARANG</title><meta name="description" content="Website resmi SMK PERINTIS 29 01 SEMARANG">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site-header">
+ <div class="navbar-utama">
+  <a class="brand" href="index1.html">
+   <img src="images/Logo1,png.png" alt="Logo sekolah">
+   <span><strong>SMK PERINTIS 29 01 SEMARANG</strong><small>Unggul dalam Prestasi, Berkarakter dalam Budaya</small></span>
+  </a>
+
+  <nav class="navbar-utama">
+
+    <!-- TOMBOL MENU HP -->
+    <button class="menu-toggle" type="button"
+            aria-controls="navMenu"
+            aria-expanded="false">
+        <i class="fa-solid fa-bars"></i> MENU
+    </button>
+
+    <ul class="menu-utama" id="navMenu">
+
+        <li>
+            <a href="index1.html">
+                <i class="fa-solid fa-house"></i> Beranda
+            </a>
+        </li>
+
+        <!-- DROPDOWN PROFIL -->
+        <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button"
+                    aria-expanded="false">
+                Profil <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="submenu">
+                <li><a href="profil.html">Profil Sekolah</a></li>
+                <li><a href="visi-misi.html">Visi dan Misi</a></li>
+                <li><a href="sambutan.html">Sambutan Kepala Sekolah</a></li>
+            </ul>
+        </li>
+
+        <!-- DROPDOWN PROGRAM KEAHLIAN -->
+        <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button"
+                    aria-expanded="false">
+                Program Keahlian
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="submenu">
+                <li><a href="tkj.html">Teknik Komputer dan Jaringan</a></li>
+                <li><a href="tata-boga.html">Tata Boga</a></li>
+                <li><a href="akuntansi.html">Akuntansi</a></li>
+            </ul>
+        </li>
+
+        <!-- DROPDOWN AKADEMIK -->
+        <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button"
+                    aria-expanded="false">
+                Akademik <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="submenu">
+                <li><a href="kurikulum.html">Kurikulum</a></li>
+                <li><a href="kaldik smk.html">Kalender Pendidikan</a></li>
+                <li><a href="Tendik.html">Guru dan Tenaga Kependidikan</a></li>
+                <li><a href="fasilitas.html">Fasilitas Sekolah</a></li>
+            </ul>
+        </li>
+
+        <!-- DROPDOWN INFORMASI -->
+        <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button"
+                    aria-expanded="false">
+                Informasi <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="submenu">
+                <li><a href="berita.html">Berita Sekolah</a></li>
+                <li><a href="galeri.html">Galeri Foto dan Video</a></li>
+                <li><a href="ppdb online.html">Informasi SPMB</a></li>
+            </ul>
+        </li>
+
+        <li><a href="kontak.html">Kontak</a></li>
+
+    </ul>
+</nav>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMK Perintis 29 01 Semarang</title>
+
+
+  
+  <style>
+    :root {
+      --navy: #0b2c59;
+      --gold: #d4af37;
+      --gold-light: #f3d26b;
+      --bg: #f4f6f9;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ===== HEADER & NAVBAR ===== */
+    .site-header {
+      background-color: var(--navy);
+      border-bottom: 4px solid var(--gold);
+      color: #ffffff;
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-sekolah {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--gold-light);
+    }
+
+    /* Dropdown Akademik */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 240px;
+      list-style: none;
+      padding: 6px 0;
+      background: var(--navy);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-top: 3px solid var(--gold);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      z-index: 1000;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold-light);
+    }
+
+    .nav-item.dropdown:hover .dropdown-menu,
+    .nav-item.dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    /* ===== KONTEN UTAMA ===== */
+    .container {
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    /* ===== BINGKAI BANNER STANDAR (16 / 9) ===== */
+    .banner-standar {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--navy);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .banner-standar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain; /* Seluruh objek foto tampil utuh tanpa terpotong */
+    }
+
+    /* ===== KALENDER AKADEMIK PDF ===== */
+    .kalender-akademik {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .kalender-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kalender-header h2 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .kalender-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .kalender-aksi {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .kalender-viewer {
+      width: 100%;
+      height: 680px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .kalender-viewer iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .kalender-fallback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    /* ===== RESPONSIF HP ===== */
+    @media (max-width: 768px) {
+      .banner-standar {
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+      }
+
+      .kalender-viewer {
+        height: 420px;
+      }
+
+      .kalender-aksi {
+        width: 100%;
+      }
+
+      .btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+
+  </header>
+
+      <!-- Kalender Akademik PDF -->
+    <section id="kalender-akademik" class="kalender-akademik" aria-label="Kalender Akademik">
+      <div class="kalender-header">
+        <div>
+          <h2>Kalender Akademik</h2>
+          <p>Dokumen resmi tahun ajaran berjalan (format PDF).</p>
+        </div>
+        <div class="kalender-aksi">
+          <a href="document/KALDIK SMK 2026.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+            Buka PDF
+          </a>
+          <a href="document/KALDIK SMK 2026.pdf" download="Kalender-Akademik.pdf" class="btn btn-primary">
+            Unduh PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="kalender-viewer">
+        <iframe
+          src="document/KALDIK SMK 2026.pdf"
+          title="Pratinjau Kalender Akademik PDF"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <p class="kalender-fallback">
+        <strong>Buka PDF</strong> atau <strong>Unduh PDF</strong> di atas.
+      </p>
+    </section>
+
+ </main>
+<body>
+
+          
+
+ 
+
+  <script>
+    document.querySelectorAll('.nav-item.dropdown .dropdown-toggle').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const item = btn.closest('.nav-item.dropdown');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item.dropdown.open').forEach((item) => {
+        item.classList.remove('open');
+        item.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB 2027/2028 | SMK Perintis 29-01 Semarang</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Config for Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f2547',
+                            900: '#0a192f',
+                            950: '#06101f',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Glassmorphism & Background Effects */
+        .glass-nav {
+            background: rgba(10, 25, 47, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.15);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .hero-pattern {
+            background-color: #0a192f;
+            background-image: 
+                radial-gradient(at 80% 0%, rgba(245, 158, 11, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(15, 37, 71, 0.8) 0px, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+        /* Animasi Tulisan Berjalan (Running Text / Marquee) */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-400 selection:text-navy-950">
+
+    <!-- 1. NAVBAR MODERN GLASSMORPHISM -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <!-- Running Text / Pengumuman PPDB 2027 -->
+        <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 border-b border-gold-400/30 py-2 overflow-hidden">
+            <div class="animate-marquee flex items-center gap-12 whitespace-nowrap text-xs sm:text-sm font-medium text-white">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-gold-400"></i>
+                    <strong class="text-gold-400">PENGUMUMAN:</strong> Pendaftaran Peserta Didik Baru (PPDB) Online SMK Perintis 29-01 Semarang Tahun Ajaran <strong class="text-yellow-300">2027/2028</strong> telah resmi <strong class="text-yellow-300">DIBUKA!</strong>
+                </span>
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-400"></i>
+                    Segera daftarkan diri Anda pada Program Keahlian: <strong class="text-yellow-300">TKJ, AKL, &amp; Tata Boga / Kuliner</strong>
+                </span>
+                <!-- Duplikasi agar animasi berputar tanpa jeda (seamless loop) -->
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-gold-400"></i>
+                    <strong class="text-gold-400">PENGUMUMAN:</strong> Pendaftaran Peserta Didik Baru (PPDB) Online SMK Perintis 29-01 Semarang Tahun Ajaran <strong class="text-yellow-300">2027/2028</strong> telah resmi <strong class="text-yellow-300">DIBUKA!</strong>
+                </span>
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-400"></i>
+                    Segera daftarkan diri Anda pada Program Keahlian: <strong class="text-yellow-300">TKJ, AKL, &amp; Tata Boga / Kuliner</strong> — Tersedia jalur prestasi &amp; beasiswa gelombang awal!
+                </span>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Image SMK Perintis 29-01 Semarang -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none" title="Kembali ke Halaman Utama">
+                    <div class="w-12 h-12 flex-shrink-0 transition-transform duration-300 group-hover:scale-105 relative">
+                        <!-- Ganti src="logo-smk.png" dengan path atau URL file logo resmi sekolah Anda -->
+                        <img src="images/Logo1,png.png" alt="Logo SMK Perintis 29-01 Semarang"
+                             class="w-full h-full object-contain drop-shadow-md rounded-lg"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <!-- Fallback Emblem SVG (tampil otomatis jika file gambar belum tersedia) -->
+                        <svg viewBox="0 0 100 112" class="w-full h-full drop-shadow-md hidden" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="50%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                                <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e3a8a"/>
+                                    <stop offset="100%" stop-color="#06101f"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer Shield Gold Border -->
+                            <path d="M50 3 L94 18 L94 55 C94 82 74 100 50 109 C26 100 6 82 6 55 L6 18 Z" fill="url(#goldGrad)"/>
+                            <!-- Inner Shield Navy -->
+                            <path d="M50 8 L88 21 L88 54 C88 78 70 94 50 103 C30 94 12 78 12 54 L12 21 Z" fill="url(#navyGrad)"/>
+                            <!-- Top Star -->
+                            <polygon points="50,15 52.5,21.5 59.5,21.5 53.8,25.5 56,32 50,28 44,32 46.2,25.5 40.5,21.5 47.5,21.5" fill="#fbbf24"/>
+                            <!-- Gear & Book Icon -->
+                            <circle cx="50" cy="54" r="17" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,4"/>
+                            <path d="M37 49 Q50 56 63 49 L63 63 Q50 70 37 63 Z" fill="#f8fafc"/>
+                            <line x1="50" y1="53" x2="50" y2="67" stroke="#0a192f" stroke-width="2"/>
+                            <!-- Torch / Flame -->
+                            <path d="M50 34 C54 40 54 46 50 50 C46 46 46 40 50 34 Z" fill="#f59e0b"/>
+                            <!-- Banner Number 29-01 -->
+                            <rect x="26" y="74" width="48" height="14" rx="4" fill="url(#goldGrad)"/>
+                            <text x="50" y="84.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" fill="#0a192f" text-anchor="middle" letter-spacing="0.5">29-01</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-white text-sm sm:text-base tracking-wide leading-tight">
+                            SMK PERINTIS <span class="text-gold-400">29-01</span>
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] font-medium text-slate-300 tracking-[0.2em] uppercase">
+                            Semarang
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-semibold text-gold-400 hover:text-gold-300 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-house text-xs"></i>
+                        Beranda
+                    </a>
+                    <a href="#alur" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Alur</a>
+                    <a href="#jurusan" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Program Keahlian</a>
+                    <a href="#syarat" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Syarat</a>
+                    <a href="#kontak" class="text-sm font-medium text-slate-200 hover:text-gold-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="index1.html" class="hidden md:inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-slate-200 border border-white/15 rounded-xl hover:bg-white/10 hover:text-gold-400 transition-all duration-300">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>
+                        Halaman Utama
+                    </a>
+                    <a href="#daftar" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-navy-950 bg-gradient-to-r from-gold-400 to-gold-500 rounded-xl shadow-lg shadow-gold-500/25 hover:from-gold-300 hover:to-gold-400 transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-pen-to-square mr-2"></i>
+                        Daftar Sekarang
+                    </a>
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none transition-colors" aria-label="Buka Menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-navy-900/95 backdrop-blur-xl border-t border-white/10">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#beranda" class="mobile-link flex items-center gap-2.5 px-4 py-2.5 rounded-lg text-base font-semibold text-gold-400 bg-white/5 hover:bg-white/10">
+                    <i class="fa-solid fa-house text-sm"></i>
+                    Beranda (Halaman Utama)
+                </a>
+                <a href="#alur" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Alur</a>
+                <a href="#jurusan" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Program Keahlian</a>
+                <a href="#syarat" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Syarat</a>
+                <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-gold-400 hover:bg-white/5">Kontak</a>
+                <div class="pt-3">
+                    <a href="#daftar" class="mobile-link flex items-center justify-center w-full px-5 py-3 text-sm font-bold text-navy-950 bg-gradient-to-r from-gold-400 to-gold-500 rounded-xl shadow-md">
+                        <i class="fa-solid fa-pen-to-square mr-2"></i>
+                        Daftar Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative hero-pattern pt-40 pb-20 lg:pt-52 lg:pb-28 overflow-hidden">
+        <!-- Decorative Blur Orbs -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-gold-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-gold-400/30 mb-6">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-gold-400 tracking-wide">
+                            PPDB Online 2027/2028 Telah Dibuka
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.15] tracking-tight mb-6">
+                        Wujudkan Masa Depan <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500">Digital & Profesional</span> Bersama Kami
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Bergabunglah dengan <strong>SMK Perintis 29-01 Semarang</strong>. Mencetak lulusan berkompeten, berkarakter mulia, dan siap kerja di era industri modern dengan kurikulum berbasis praktik dan teknologi.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#daftar" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-navy-950 bg-gradient-to-r from-gold-400 to-amber-500 rounded-2xl shadow-xl shadow-gold-500/25 hover:from-gold-300 hover:to-gold-400 transition-all duration-300 transform hover:-translate-y-1">
+                            Daftar Sekarang
+                            <i class="fa-solid fa-arrow-right ml-2.5"></i>
+                        </a>
+                        <a href="#jurusan" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white glass-card rounded-2xl hover:bg-white/10 transition-all duration-300">
+                            <i class="fa-solid fa-graduation-cap mr-2.5 text-gold-400"></i>
+                            Lihat Program Keahlian
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicator -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-gold-400"></i>
+                            <span>Terakreditasi Resmi</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-gold-400"></i>
+                            <span>NPSN: 20331932</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-gold-400"></i>
+                            <span>Mitra Dunia Industri</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content: Digital Stats Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15 relative animate-float">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-widest text-gold-400">Portal Informasi</p>
+                                <h3 class="font-display font-bold text-white text-xl mt-1">Ringkasan PPDB 2027</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-gold-500/20 flex items-center justify-center text-gold-400">
+                                <i class="fa-solid fa-chart-line text-xl"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-navy-950/60 border border-white/5 rounded-2xl p-4">
+                                <div class="text-3xl font-display font-extrabold text-white">3</div>
+                                <div class="text-xs text-slate-300 mt-1">Program Keahlian Unggulan</div>
+                            </div>
+                            <div class="bg-navy-950/60 border border-white/5 rounded-2xl p-4">
+                                <div class="text-3xl font-display font-extrabold text-gold-400">80 %</div>
+                                <div class="text-xs text-slate-300 mt-1">Pendaftaran Online & Mudah</div>
+                            </div>
+                            <div class="bg-navy-950/60 border border-white/5 rounded-2xl p-4">
+                                <div class="text-3xl font-display font-extrabold text-white">30+</div>
+                                <div class="text-xs text-slate-300 mt-1">Mitra Dunia Kerja & Industri</div>
+                            </div>
+                            <div class="bg-navy-950/60 border border-white/5 rounded-2xl p-4">
+                                <div class="text-3xl font-display font-extrabold text-gold-400">C</div>
+                                <div class="text-xs text-slate-300 mt-1">Status Akreditasi Cukup</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-gold-500/15 to-amber-500/5 border border-gold-400/25 rounded-2xl p-4 flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gold-400 flex items-center justify-center text-navy-950 flex-shrink-0">
+                                <i class="fa-solid fa-gift text-lg"></i>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROGRAM KEAHLIAN -->
+    <section id="jurusan" class="py-20 lg:py-28 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-navy-900/5 text-navy-900 text-xs font-bold uppercase tracking-widest mb-3">
+                    Kompetensi Masa Depan
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-4">
+                    Program Keahlian Unggulan
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Pilih jurusan sesuai minat dan bakatmu. Seluruh program dilengkapi laboratorium praktik modern dan tenaga pengajar berpengalaman.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: TKJ -->
+                <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-gold-400/60 transition-all duration-300 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-navy-900/15">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                        Teknik Komputer dan Jaringan (TKJ)
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Mempelajari perakitan komputer, instalasi jaringan LAN/WAN, administrasi server, keamanan siber, dan fiber optik sesuai standar industri IT.
+                    </p>
+                    <div class="pt-5 border-t border-slate-100">
+                        <p class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-2">Prospek Karir:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Network Engineer</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">IT Support</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">SysAdmin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: AKL -->
+                <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-gold-400/60 transition-all duration-300 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-navy-900/15">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                        Akuntansi dan Keuangan Lembaga (AKL)
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Menguasai pengelolaan keuangan, penyusunan laporan akuntansi manual maupun digital (MYOB/Spreadsheet), perpajakan, serta layanan perbankan.
+                    </p>
+                    <div class="pt-5 border-t border-slate-100">
+                        <p class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-2">Prospek Karir:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Staff Akuntansi</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Perbankan</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Admin Pajak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Tata Boga / Kuliner -->
+                <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-gold-400/60 transition-all duration-300 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-navy-900/15">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                        Tata Boga / Kuliner
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Mengembangkan keahlian pengolahan makanan nusantara & kontinental, pastry & bakery, tata hidang profesional, serta manajemen bisnis kuliner.
+                    </p>
+                    <div class="pt-5 border-t border-slate-100">
+                        <p class="text-xs font-bold uppercase tracking-wider text-gold-600 mb-2">Prospek Karir:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Chef / Koki</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Baker / Pastry</span>
+                            <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-full font-medium">Wirausaha Kuliner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ALUR PENDAFTARAN (STEPPER INTERAKTIF) -->
+    <section id="alur" class="py-20 lg:py-28 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
+                    Proses Cepat & Transparan
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
+                    Alur Pendaftaran PPDB
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Ikuti 4 langkah mudah untuk resmi menjadi bagian dari keluarga besar SMK Perintis 29-01 Semarang.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                <!-- Connector Line Desktop -->
+                <div class="hidden lg:block absolute top-12 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-gold-500/20 via-gold-400/60 to-gold-500/20 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="glass-card rounded-3xl p-6 relative z-10 text-center hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 text-navy-950 font-display font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-gold-500/20 mb-5">
+                        1
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Daftar Online</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Isi formulir pendaftaran online pada halaman ini dengan data yang benar dan dapatkan Nomor Registrasi Digital.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card rounded-3xl p-6 relative z-10 text-center hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-800 border-2 border-gold-400 text-gold-400 font-display font-extrabold text-2xl flex items-center justify-center shadow-lg mb-5">
+                        2
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Verifikasi Berkas</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Serahkan berkas persyaratan (KK, Akta, Rapor/SKL) ke panitia PPDB di sekolah atau melalui konfirmasi WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card rounded-3xl p-6 relative z-10 text-center hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-800 border-2 border-gold-400 text-gold-400 font-display font-extrabold text-2xl flex items-center justify-center shadow-lg mb-5">
+                        3
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Seleksi & Wawancara</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Mengikuti sesi pengenalan jurusan, pemetaan minat bakat, dan wawancara singkat bersama tim panitia PPDB.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="glass-card rounded-3xl p-6 relative z-10 text-center hover:bg-white/10 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-800 border-2 border-gold-400 text-gold-400 font-display font-extrabold text-2xl flex items-center justify-center shadow-lg mb-5">
+                        4
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Daftar Ulang</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Lakukan proses daftar ulang dan pengukuran seragam untuk resmi diterima sebagai siswa baru Tahun Ajaran 2027/2028.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PERSYARATAN & KEUNGGULAN -->
+    <section id="syarat" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+                <!-- Persyaratan -->
+                <div>
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gold-100 text-gold-700 text-xs font-bold uppercase tracking-widest mb-3">
+                        Dokumen Wajib
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl text-navy-900 mb-6">
+                        Persyaratan Pendaftaran
+                    </h2>
+                    <p class="text-slate-600 mb-8">
+                        Siapkan dokumen berikut dalam bentuk salinan (fotokopi) maupun file digital saat melakukan verifikasi berkas:
+                    </p>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Lulusan SMP / MTs / Sederajat</h4>
+                                <p class="text-sm text-slate-600">Fotokopi Ijazah / Surat Keterangan Lulus (SKL) yang dilegalisir.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Kartu Keluarga (KK) & Akta Kelahiran</h4>
+                                <p class="text-sm text-slate-600">Masing-masing 2 lembar fotokopi yang terbaca dengan jelas.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Pas Foto Terbaru</h4>
+                                <p class="text-sm text-slate-600">Ukuran 3x4 sebanyak 4 lembar (latar belakang merah/biru).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-8 h-8 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Kartu KIP / PKH (Jika Ada)</h4>
+                                <p class="text-sm text-slate-600">Sebagai data pendukung pengajuan program beasiswa pendidikan.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Keunggulan Sekolah -->
+                <div class="bg-navy-900 rounded-3xl p-8 sm:p-10 text-white shadow-2xl">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
+                        Mengapa Memilih Kami?
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl text-white mb-6">
+                        Keunggulan Sekolah
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="glass-card rounded-2xl p-5">
+                            <i class="fa-solid fa-laptop-code text-gold-400 text-2xl mb-3"></i>
+                            <h4 class="font-bold text-white mb-1">Fasilitas Modern</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Lab komputer fiber optik, lab akuntansi digital, & dapur standar industri.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5">
+                            <i class="fa-solid fa-handshake text-gold-400 text-2xl mb-3"></i>
+                            <h4 class="font-bold text-white mb-1">Penyaluran Kerja</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Didukung Bursa Kerja Khusus (BKK) dengan puluhan mitra perusahaan.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5">
+                            <i class="fa-solid fa-award text-gold-400 text-2xl mb-3"></i>
+                            <h4 class="font-bold text-white mb-1">Guru Profesional</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Tenaga pendidik tersertifikasi dan berpengalaman di bidangnya.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5">
+                            <i class="fa-solid fa-location-dot text-gold-400 text-2xl mb-3"></i>
+                            <h4 class="font-bold text-white mb-1">Lokasi Strategis</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Mudah diakses di kawasan Gajahmungkur, Kota Semarang.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORMULIR PENDAFTARAN ONLINE INTERAKTIF -->
+    <section id="daftar" class="py-20 lg:py-28 bg-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="mb-4">
+                    <a href="#beranda" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-navy-900 hover:border-gold-400 text-sm font-semibold shadow-sm transition-all duration-200">
+                        <i class="fa-solid fa-arrow-left text-gold-500"></i>
+                        Kembali ke Beranda
+                    </a>
+                </div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-navy-900/10 text-navy-900 text-xs font-bold uppercase tracking-widest mb-3">
+                    Formulir Digital
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-3">
+                    Daftar PPDB Online Sekarang
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Lengkapi data calon peserta didik baru di bawah ini untuk mendapatkan bukti registrasi digital.
+                </p>
+            </div>
+
+            <!-- Form Card -->
+            <div id="form-container" class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="bg-navy-900 px-6 sm:px-10 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-shield-halved text-gold-400 text-xl"></i>
+                        <span class="text-white font-semibold text-sm sm:text-base">Formulir Pendaftaran Siswa Baru TA 2027/2028</span>
+                    </div>
+                    <span class="text-xs text-gold-400 font-medium hidden sm:inline"> Aman & Terenkripsi</span>
+                </div>
+
+                <form id="ppdb-form" class="p-6 sm:p-10 space-y-6" novalidate>
+                    <!-- Error Message Box (hidden by default) -->
+                    <div id="form-error" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        <span id="form-error-text">Mohon lengkapi semua kolom yang wajib diisi.</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Nama Lengkap -->
+                        <div class="sm:col-span-2">
+                            <label for="nama" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Nama Lengkap <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="nama" name="nama" required placeholder="Contoh: Budi Santoso"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all">
+                        </div>
+
+                        <!-- Asal Sekolah -->
+                        <div>
+                            <label for="asal_sekolah" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Asal Sekolah (SMP/MTs) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="asal_sekolah" name="asal_sekolah" required placeholder="Contoh: SMPN 1 Semarang"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all">
+                        </div>
+
+                        <!-- NISN -->
+                        <div>
+                            <label for="nisn" class="block text-sm font-semibold text-slate-700 mb-2">
+                                NISN (10 Digit) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="nisn" name="nisn" maxlength="10" required placeholder="Contoh: 0081234567"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all">
+                        </div>
+
+                        <!-- Pilihan Jurusan -->
+                        <div>
+                            <label for="jurusan_pilihan" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Pilihan Program Keahlian <span class="text-red-500">*</span>
+                            </label>
+                            <select id="jurusan_pilihan" name="jurusan_pilihan" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all">
+                                <option value="" disabled selected>-- Pilih Jurusan --</option>
+                                <option value="Teknik Komputer dan Jaringan (TKJ)">Teknik Komputer dan Jaringan (TKJ)</option>
+                                <option value="Akuntansi dan Keuangan Lembaga (AKL)">Akuntansi dan Keuangan Lembaga (AKL)</option>
+                                <option value="Tata Boga / Kuliner">Tata Boga / Kuliner</option>
+                            </select>
+                        </div>
+
+                        <!-- Nomor WhatsApp -->
+                        <div>
+                            <label for="whatsapp" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Nomor WhatsApp Aktif <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Contoh: 081234567890"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all">
+                        </div>
+
+                        <!-- Alamat -->
+                        <div class="sm:col-span-2">
+                            <label for="alamat" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Alamat Lengkap <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="alamat" name="alamat" rows="3" required placeholder="Masukkan alamat lengkap tempat tinggal saat ini..."
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition-all resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-900 text-gold-400 font-display font-bold text-base shadow-xl transition-all duration-300 flex items-center justify-center gap-2.5 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Kirim Formulir Pendaftaran
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Digital Registration Proof Card (Hidden initially) -->
+            <div id="registration-receipt" class="hidden bg-white rounded-3xl shadow-2xl border-2 border-gold-400 overflow-hidden mt-6">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-6 sm:px-10 py-6 text-center text-white">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gold-400 text-navy-950 flex items-center justify-center text-3xl mb-3 shadow-lg">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl">Pendaftaran Berhasil!</h3>
+                    <p class="text-slate-300 text-sm mt-1">Simpan bukti pendaftaran digital ini untuk proses verifikasi berkas.</p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 mb-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-4 mb-4 gap-2">
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase font-semibold tracking-wider">Nomor Registrasi</p>
+                                <p id="receipt-no" class="font-display font-extrabold text-2xl text-navy-900 tracking-wide">-</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold w-fit">
+                                Terdaftar Online
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-slate-500 text-xs">Nama Lengkap</p>
+                                <p id="receipt-nama" class="font-semibold text-navy-900">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">NISN</p>
+                                <p id="receipt-nisn" class="font-semibold text-navy-900">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">Asal Sekolah</p>
+                                <p id="receipt-sekolah" class="font-semibold text-navy-900">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">Program Keahlian</p>
+                                <p id="receipt-jurusan" class="font-semibold text-gold-600">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">No. WhatsApp</p>
+                                <p id="receipt-wa" class="font-semibold text-navy-900">-</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-xs">Alamat</p>
+                                <p id="receipt-alamat" class="font-semibold text-navy-900">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="window.print()" class="flex-1 py-3.5 px-5 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                        </button>
+                        <button type="button" id="reset-form-btn" class="flex-1 py-3.5 px-5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Daftar Siswa Lain
+                        </button>
+                        <a href="#beranda" class="flex-1 py-3.5 px-5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-house"></i> Kembali ke Beranda
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER ELEGAN -->
+    <footer id="kontak" class="bg-navy-950 text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand & Logo -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-12 h-12 flex-shrink-0 relative">
+                            <!-- Logo Image Resmi Sekolah di Footer -->
+                            <img src="images/Logo1,png.png" alt="Logo SMK Perintis 29-01 Semarang"
+                                 class="w-full h-full object-contain drop-shadow-md rounded-lg"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <svg viewBox="0 0 100 112" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 3 L94 18 L94 55 C94 82 74 100 50 109 C26 100 6 82 6 55 L6 18 Z" fill="url(#goldGrad)"/>
+                                <path d="M50 8 L88 21 L88 54 C88 78 70 94 50 103 C30 94 12 78 12 54 L12 21 Z" fill="url(#navyGrad)"/>
+                                <polygon points="50,15 52.5,21.5 59.5,21.5 53.8,25.5 56,32 50,28 44,32 46.2,25.5 40.5,21.5 47.5,21.5" fill="#fbbf24"/>
+                                <circle cx="50" cy="54" r="17" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,4"/>
+                                <path d="M37 49 Q50 56 63 49 L63 63 Q50 70 37 63 Z" fill="#f8fafc"/>
+                                <line x1="50" y1="53" x2="50" y2="67" stroke="#0a192f" stroke-width="2"/>
+                                <path d="M50 34 C54 40 54 46 50 50 C46 46 46 40 50 34 Z" fill="#f59e0b"/>
+                                <rect x="26" y="74" width="48" height="14" rx="4" fill="url(#goldGrad)"/>
+                                <text x="50" y="84.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" fill="#0a192f" text-anchor="middle" letter-spacing="0.5">29-01</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-white text-lg">SMK PERINTIS <span class="text-gold-400">29-01</span></h3>
+                            <p class="text-xs tracking-[0.2em] uppercase text-slate-400">Semarang • NPSN: 20331932</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Lembaga pendidikan kejuruan yang berkomitmen melahirkan generasi terampil, berakhlak mulia, dan berdaya saing tinggi di era digital.
+                    </p>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-display font-bold text-white text-base mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="#beranda" class="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 font-semibold transition-colors">
+                                <i class="fa-solid fa-house text-xs"></i> Beranda / Halaman Utama
+                            </a>
+                        </li>
+                        <li><a href="#jurusan" class="hover:text-gold-400 transition-colors">Program Keahlian</a></li>
+                        <li><a href="#alur" class="hover:text-gold-400 transition-colors">Alur Pendaftaran</a></li>
+                        <li><a href="#syarat" class="hover:text-gold-400 transition-colors">Syarat Pendaftaran</a></li>
+                        <li><a href="#daftar" class="hover:text-gold-400 transition-colors">Formulir Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak Kami -->
+                <div class="lg:col-span-4">
+                    <h4 class="font-display font-bold text-white text-base mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 mt-1 flex-shrink-0"></i>
+                            <span>Jl. Karangbendo No. 4-5, Karangrejo, Kec. Gajahmungkur, Kota Semarang, Jawa Tengah</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-gold-400 text-lg flex-shrink-0"></i>
+                            <span>085865906205</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gold-400 flex-shrink-0"></i>
+                            <span>smkperintis2901@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2027 SMK Perintis 29-01 Semarang. Hak Cipta Dilindungi.</p>
+                <p>Portal Resmi PPDB Tahun Ajaran 2027/2028</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Button: Kembali ke Beranda -->
+    <a href="#beranda" aria-label="Kembali ke Beranda" title="Kembali ke Beranda"
+        class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-navy-900/95 hover:bg-navy-800 text-gold-400 border border-gold-400/40 shadow-2xl backdrop-blur-md transition-all duration-300 transform hover:-translate-y-1">
+        <i class="fa-solid fa-house text-sm"></i>
+        <span class="text-xs font-bold tracking-wide hidden sm:inline">Kembali ke Beranda</span>
+    </a>
+
+    <!-- JAVASCRIPT MURNI UNTUK INTERAKTIVITAS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }));
+
+            // 2. Form Pendaftaran Online & Kartu Bukti Digital
+            const form = document.getElementById('ppdb-form');
+            const formContainer = document.getElementById('form-container');
+            const receiptCard = document.getElementById('registration-receipt');
+            const errorBox = document.getElementById('form-error');
+            const errorText = document.getElementById('form-error-text');
+            const resetBtn = document.getElementById('reset-form-btn');
+
+            function showError(msg) {
+                errorText.textContent = msg;
+                errorBox.classList.remove('hidden');
+                errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                errorBox.classList.add('hidden');
+
+                const nama = document.getElementById('nama').value.trim();
+                const sekolah = document.getElementById('asal_sekolah').value.trim();
+                const nisn = document.getElementById('nisn').value.trim();
+                const jurusan = document.getElementById('jurusan_pilihan').value;
+                const wa = document.getElementById('whatsapp').value.trim();
+                const alamat = document.getElementById('alamat').value.trim();
+
+                // Validasi Dasar
+                if (!nama || !sekolah || !nisn || !jurusan || !wa || !alamat) {
+                    showError('Mohon lengkapi semua kolom yang bertanda bintang (*).');
+                    return;
+                }
+
+                if (!/^\d{10}$/.test(nisn)) {
+                    showError('NISN harus berupa 10 digit angka.');
+                    return;
+                }
+
+                if (!/^[0-9+\-\s]{9,15}$/.test(wa)) {
+                    showError('Masukkan nomor WhatsApp yang valid.');
+                    return;
+                }
+
+                // Generate Nomor Registrasi Otomatis
+                const randomDigits = Math.floor(1000 + Math.random() * 9000);
+                const regNumber = `PPDB-2027-${randomDigits}`;
+
+                // Tampilkan data pada Kartu Bukti Digital
+                document.getElementById('receipt-no').textContent = regNumber;
+                document.getElementById('receipt-nama').textContent = nama;
+                document.getElementById('receipt-nisn').textContent = nisn;
+                document.getElementById('receipt-sekolah').textContent = sekolah;
+                document.getElementById('receipt-jurusan').textContent = jurusan;
+                document.getElementById('receipt-wa').textContent = wa;
+                document.getElementById('receipt-alamat').textContent = alamat;
+
+                // Toggle Tampilan
+                formContainer.classList.add('hidden');
+                receiptCard.classList.remove('hidden');
+                receiptCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // Reset Form untuk pendaftar lain
+            resetBtn.addEventListener('click', () => {
+                form.reset();
+                receiptCard.classList.add('hidden');
+                formContainer.classList.remove('hidden');
+                formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
